@@ -1,6 +1,9 @@
 # Dockerfile para Backend Service
 # Etapa 1: Build
-FROM maven:3.9.6-openjdk-21-slim AS build
+FROM openjdk:21-jdk-slim AS build
+
+# Instalar Maven
+RUN apt-get update && apt-get install -y maven && rm -rf /var/lib/apt/lists/*
 
 # Establecer directorio de trabajo
 WORKDIR /app
@@ -17,11 +20,18 @@ RUN mvn dependency:go-offline -B
 # Copiar código fuente
 COPY src src
 
+# Copiar Wallet de Oracle para build
+COPY Wallet_dbe3db /app/wallet
+ENV TNS_ADMIN=/app/wallet
+
 # Construir la aplicación
 RUN mvn clean package -DskipTests
 
 # Etapa 2: Runtime
 FROM openjdk:21-jdk-slim
+
+# Instalar herramientas necesarias para health check
+RUN apt-get update && apt-get install -y netcat-openbsd && rm -rf /var/lib/apt/lists/*
 
 # Metadatos
 LABEL maintainer="bancoxyz"
@@ -33,6 +43,7 @@ ENV SPRING_APPLICATION_NAME=backend-service
 ENV SERVER_PORT=8070
 ENV CONFIG_SERVER_URL=http://config-server:8888
 ENV EUREKA_URL=http://eureka-server:8761/eureka
+ENV TNS_ADMIN=/app/wallet
 
 # Crear usuario no-root para seguridad
 RUN groupadd -r appuser && useradd -r -g appuser appuser
@@ -43,8 +54,8 @@ WORKDIR /app
 # Copiar el JAR desde la etapa de build
 COPY --from=build /app/target/*.jar app.jar
 
-# Copiar Wallet de Oracle si existe (opcional)
-COPY Wallet_dbe3db /app/wallet/
+# Copiar Wallet de Oracle 
+COPY Wallet_dbe3db /app/wallet
 
 # Cambiar permisos
 RUN chown -R appuser:appuser /app
