@@ -73,5 +73,5 @@ curl -X GET http://localhost:8082/api/transactions
 
 
 
-## 🔗 Link
-[![Github](https://img.shields.io/badge/github-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/nisiara/dbe3_exp3_s1_backend.git)
+## 🔗 Repo Link
+[![Github](https://img.shields.io/badge/github-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/nisiara/dbe3_exp3_s3_backend.git)
