@@ -1,0 +1,14 @@
+# .dockerignore para optimizar builds
+target/
+.git/
+.gitignore
+*.md
+.DS_Store
+.vscode/
+.idea/
+*.iml
+logs/
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+# Mantener el Wallet para Oracle
+!Wallet_dbe3db/
