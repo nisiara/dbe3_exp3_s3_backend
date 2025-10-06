@@ -1,21 +1,22 @@
-# Desarrollo Backend 3 | Exp3-S1
+# Desarrollo Backend 3 | Exp3-S3
 
 
 ## Objetivo del proyecto
 
-En este proyecto de la semana 1 de la experiencia 3 busca implementar las herramientas para el desarrollo de proyectos
-en la nube con Spring Cloud en microservicios
+Este proyecto correspondiente a la semana 3 de la experiencia 3, busca implementar seguridad y resiliencia en microservicios con las herramientas para Spring Cloud .
+
+🐳 Además se Dockeriza cada microservicio para su futuro deploy en la nube.
 
 
 Estos son los siguientes repositorios que componen todo el proyecto.
 
 
 ## 🧩 Proyectos
-[Config Server](https://github.com/nisiara/dbe3_exp3_s1_config-server.git)
+[Config Server](https://github.com/nisiara/dbe3_exp3_s3_config-server.git)
 
-[Eureka Server](https://github.com/nisiara/dbe3_exp3_s1_eureka-server.git)
+[Eureka Server](https://github.com/nisiara/dbe3_exp3_s3_eureka-server.git)
 
-[API Getaway](https://github.com/nisiara/dbe3_exp3_s1_api-getaway.git)
+[API Getaway](https://github.com/nisiara/dbe3_exp3_s3_api-getaway.git)
 
 ## 🛠️ Requisitos
 - Java 21
@@ -24,6 +25,7 @@ Estos son los siguientes repositorios que componen todo el proyecto.
   - Spring Web
   - Spring Data JPA
   - Oracle Driver
+  - Spring Cloud
   - Spring Boot Dev Tools
   - Eureka Client
   - Lomkok
