@@ -38,17 +38,17 @@ Estos son los siguientes repositorios que componen todo el proyecto.
 
 #### Endpoint para Cuentas Anuales (Retorna solo el id de la cuenta)
 ```bash
-curl -X GET http://localhost:8081/backend/api/annual-account
+curl -X GET http://localhost:8070/backend/api/annual-account
 ```
 
 #### Endpoint para Intereses
 ```bash
-curl -X GET http://localhost:8081/backend/api/interest
+curl -X GET http://localhost:8070/backend/api/interest
 ```
 
 #### Endpoint Transacciones
 ```bash
-curl -X GET http://localhost:8081/backend/api/transaction
+curl -X GET http://localhost:8070/backend/api/transaction
 ```
 
 ## 🔀 API Getaway Enddpoints
